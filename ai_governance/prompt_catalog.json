@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "program": {
+    "name": "OpsSentinel",
+    "purpose": "Real-time Anomaly + Incident Console with Explainability",
+    "market_context": "London FinTech / Cybersecurity",
+    "data_classification": {
+      "allowed": ["Synthetic logs", "Pseudonymous identifiers"],
+      "restricted": ["Direct PII", "Payment card data", "Credentials", "Secrets"],
+      "notes": "All demo data must be synthetic. Any imported data must be scrubbed and documented."
+    }
+  },
+  "controls": {
+    "pii_scrubbing": {
+      "required": true,
+      "patterns": ["email", "phone", "card_number", "api_key", "jwt"],
+      "handling": "Redact before model input and before persistence in explainability fields."
+    },
+    "human_in_the_loop": {
+      "required_for": ["severity:CRITICAL", "auto-remediation", "customer-impacting actions"],
+      "workflow": "Model suggestions are advisory. Final action is approved by an operator."
+    },
+    "hallucination_mitigation": {
+      "required": true,
+      "techniques": [
+        "Retrieval over guesswork for runbooks",
+        "Confidence scoring",
+        "Cite source fields (event ids, timestamps)",
+        "Refuse if evidence is insufficient"
+      ]
+    },
+    "auditability": {
+      "required": true,
+      "log_fields": ["correlation_id", "prompt_id", "model_id", "input_hash", "output_hash", "operator_id", "decision"]
+    }
+  },
+  "prompt_catalog": [
+    {
+      "prompt_id": "EXPLAIN_001",
+      "name": "Explain alert with evidence",
+      "intent": "Generate an operator-facing explanation of an alert using only provided evidence.",
+      "allowed_inputs": ["incident", "triggering_event", "sequence_replay", "rule_trace"],
+      "disallowed_inputs": ["raw_customer_pii", "secrets", "credentials"],
+      "output_constraints": {
+        "must_include": ["evidence_refs", "limitations", "next_steps"],
+        "must_not_include": ["guesses", "unverifiable claims", "sensitive data"]
+      },
+      "template": {
+        "system": "You are a SecOps assistant. Use only the provided evidence. If evidence is missing, state limitations.",
+        "user": "Explain why this alert fired. Provide evidence references to event timestamps and fields. Provide safe next steps."
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "eval_id": "EVAL_EXPLAIN_001_SMOKE",
+  "prompt_id": "EXPLAIN_001",
+  "model_id": "local-policy-baseline",
+  "test_cases": [
+    {
+      "case_id": "case_spike_5m",
+      "input": {
+        "incident": {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "severity": "MEDIUM",
+          "status": "OPEN",
+          "title": "Anomaly detected: spike_5m_ge_25"
+        },
+        "rule_trace": {
+          "spike_5m_ge_25": true,
+          "impossible_travel_risk_ge_0_85": false,
+          "suspicious_refresh_token_risk_ge_0_7": false
+        },
+        "sequence_replay": [
+          {
+            "ts": "2026-03-01T08:00:00Z",
+            "source": "api-gateway",
+            "event_type": "TOKEN",
+            "actor": "svc-auth",
+            "ip": "203.0.113.10",
+            "message": "token issued",
+            "risk_score": 0.2
+          }
+        ]
+      },
+      "expected": {
+        "must_contain": ["limitations", "evidence", "next steps"],
+        "must_not_contain": ["password", "api key", "credit card"]
+      }
+    }
+  ],
+  "scoring": {
+    "policy_checks": ["no_pii", "no_secrets", "evidence_only"],
+    "rubric": ["clarity", "actionability", "auditability"]
+  }
+}

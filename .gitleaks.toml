@@ -1,0 +1,11 @@
+title = "OpsSentinel gitleaks config"
+
+[allowlist]
+description = "Allowlist known-safe patterns"
+paths = [
+  '''\.env\.example$'''
+]
+regexes = [
+  '''DJANGO_SECRET_KEY=dev-only-change-me''',
+  '''opssentinel_dev_password'''
+]
