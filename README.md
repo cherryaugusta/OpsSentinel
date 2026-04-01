@@ -12,6 +12,31 @@ OpsSentinel streams synthetic application and security log events into a Django 
 - **Detection jobs:** Celery for periodic evaluation
 - **Operational resilience hooks:** Designed for future chaos injection patterns
 
+## Why this project matters
+
+OpsSentinel is designed to demonstrate security-aware, operations-aware, and governance-aware full-stack engineering. It combines real-time incident visibility, explainable anomaly detection, typed frontend integration, and reproducible local execution into a portfolio-ready SecOps reference implementation.
+
+It is especially useful as a showcase of:
+
+- Django backend API design for operational systems
+- real-time event streaming with Channels and Redis
+- scheduled evaluation workflows with Celery
+- explainability-oriented incident response design
+- Angular strict-mode frontend delivery with typed service integration
+- secure-by-default repository conventions and development tooling
+- Docker-based reproducibility for end-to-end verification
+
+## Key engineering signals
+
+This repository demonstrates the following technical themes:
+
+- **Explainable detection design:** anomalies are paired with traces, evidence summaries, and replay-oriented reasoning artifacts
+- **Real-time system behavior:** WebSocket delivery supports live dashboard updates
+- **Typed frontend-backend integration:** Angular client behavior is aligned with explicit API contracts
+- **Security-by-Design defaults:** correlation IDs, dependency checks, secret hygiene, and audit-oriented structure
+- **Operational reproducibility:** Docker Compose provides the preferred integrated verification path
+- **Governance-aware implementation:** AI usage is constrained by explicit ethics, evaluation, and review controls
+
 ## Screenshots
 
 ### Frontend Dashboard
@@ -40,6 +65,39 @@ Operational health endpoint validating backend dependency status.
 - **Data stores:** PostgreSQL, Redis
 - **Frontend:** Angular strict mode, typed API service contracts, correlation ID propagation
 - **DevSecOps:** pre-commit, pip-audit, safety, ESLint strict, gitleaks
+
+## Runtime model
+
+### Backend responsibilities
+
+The backend is responsible for:
+
+- ingesting synthetic operational and security events
+- applying deterministic anomaly evaluation rules
+- opening and updating incidents
+- exposing health, schema, and documentation endpoints
+- delivering real-time updates through Channels
+- supporting asynchronous or scheduled evaluation through Celery
+- returning traceable responses with correlation identifiers
+
+### Frontend responsibilities
+
+The Angular client is responsible for:
+
+- presenting incident and anomaly state in a dashboard workflow
+- consuming typed API responses
+- preserving correlation-aware request handling
+- surfacing explainability artifacts to the operator
+- providing an integrated interface for portfolio-grade verification
+
+### Infrastructure responsibilities
+
+The supporting services are responsible for:
+
+- **PostgreSQL:** relational persistence for incidents and event state
+- **Redis:** channel layer and asynchronous support
+- **Docker Compose:** integrated local orchestration across services
+- **Nginx container path:** preferred frontend verification route in Docker
 
 ## Security-by-Design principles implemented
 
@@ -126,7 +184,19 @@ Containerized endpoints:
 * API health: `http://localhost:8000/api/core/health/`
 * API docs: `http://localhost:8000/api/docs/`
 
-### Demo incident seed
+To stop the stack:
+
+```powershell
+docker compose down
+```
+
+If a terminal command hangs or needs to be interrupted, press:
+
+```text
+CTRL + C
+```
+
+## Demo incident seed
 
 Run this after the Docker stack is up to create a visible incident for the dashboard.
 
@@ -144,7 +214,19 @@ $event = Invoke-RestMethod -Method Post -Uri "http://localhost:8000/api/incident
 Invoke-RestMethod -Method Post -Uri "http://localhost:8000/api/incidents/events/$($event.id)/evaluate/"
 ```
 
-### Quality gates
+## Verification path
+
+The preferred verification order is:
+
+1. Start the Docker stack
+2. Open `http://localhost:8080/`
+3. Confirm the dashboard loads
+4. Confirm `http://localhost:8000/api/core/health/` returns healthy dependency state
+5. Confirm `http://localhost:8000/api/docs/` loads Swagger UI
+6. Seed a demo incident
+7. Confirm incident visibility and explainability artifacts in the dashboard
+
+## Quality gates
 
 Run from `D:\Projects\OpsSentinel`:
 
@@ -173,6 +255,7 @@ OpsSentinel/
   .gitleaks.toml
   .pre-commit-config.yaml
   README.md
+  LICENSE
   docker-compose.yml
   screenshots/
     api-docs-browser.png
@@ -214,6 +297,47 @@ OpsSentinel/
     src/
 ```
 
+## Operational notes
+
+### Preferred portfolio verification route
+
+The Docker-backed path is the reference demonstration route because it verifies:
+
+* multi-service orchestration
+* frontend-backend integration
+* containerized frontend delivery
+* API documentation exposure
+* health endpoint behavior
+* incident lifecycle visibility
+
+### Scope boundary
+
+OpsSentinel is a skills showcase and engineering reference. It is not a finished SOC platform, SIEM replacement, or regulated incident response system.
+
+### Secrets handling
+
+Do not commit:
+
+* real `.env` files
+* API keys
+* credentials
+* production tokens
+* sensitive customer or log data
+
+Commit only safe templates such as `.env.example`.
+
+## Suggested repository metadata
+
+For a stronger GitHub presentation, configure the repository with:
+
+* **Repository name:** `OpsSentinel`
+* **Description:** `Real-time anomaly and incident console with Django, DRF, Channels, Celery, Angular, PostgreSQL, Redis, and Docker Compose`
+* **Topics:** `django`, `djangorestframework`, `django-channels`, `celery`, `angular`, `typescript`, `redis`, `postgresql`, `docker-compose`, `openapi`, `security`, `secops`, `incident-response`, `observability`
+
 ## License
 
-This repository is provided for educational and portfolio purposes only. It is not intended for production or regulatory use.
+This project is licensed under the MIT License.
+
+Copyright (c) 2026 Cherry Augusta
+
+This repository is provided as an educational and portfolio-grade software engineering project. See the [LICENSE](./LICENSE) file for full license text.
