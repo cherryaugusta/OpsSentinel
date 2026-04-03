@@ -338,6 +338,4 @@ For a stronger GitHub presentation, configure the repository with:
 
 This project is licensed under the MIT License.
 
-Copyright (c) 2026 Cherry Augusta
-
-This repository is provided as an educational and portfolio-grade software engineering project. See the [LICENSE](./LICENSE) file for full license text.
+See the [LICENSE](./LICENSE) file for full details.
